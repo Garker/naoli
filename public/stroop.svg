@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+<g fill="none" stroke="#a699e6" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"><ellipse cx="122" cy="110" rx="113" ry="49" transform="rotate(-27 122 110)"/></g>
+<ellipse cx="121" cy="183" rx="78" ry="8" fill="#b0a0e4" opacity=".27"/>
+<defs>
+<g id="card" stroke-width="2.6"><rect width="81" height="100" rx="14" y="6" fill="#c2b5f8" stroke="#8979d4"/><rect width="81" height="100" rx="14" fill="white" stroke="#9381df"/></g>
+<path id="s" d="M0-11Q2-2 10 0 2 2 0 11-2 2-10 0-2-2 0-11" stroke-width="2"/>
+</defs>
+<g font-size="49" font-weight="900" font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" stroke-width="1.7">
+<g transform="translate(15 67) rotate(-19)"><use href="#card"/><text x="39" y="68" stroke="#f66568" fill="#f66568">蓝</text></g>
+<g transform="translate(137 31) rotate(15)"><use href="#card"/><text x="43" y="68" stroke="#24ae83" fill="#24ae83">黄</text></g>
+<g transform="translate(73 77) rotate(-7) scale(1.1)"><use href="#card"/><text x="40" y="68" stroke="#5378f2" fill="#5378f2">红</text></g>
+</g>
+<use href="#s" transform="translate(47 27)" fill="#ffd373" stroke="#f1b344"/>
+<use href="#s" transform="translate(202 158) scale(.85)" fill="#ae96fd" stroke="#967be1"/>
+<g stroke-width="4" stroke-linecap="round" stroke="#9c83eb"><path d="M96 32 92 19m14 15 5-11"/></g>
+<circle r="4" cx="212" cy="39" fill="#9f85eb"/><circle r="4" cx="28" cy="157" fill="#f5b145"/>
+</svg>

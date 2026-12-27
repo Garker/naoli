@@ -1,0 +1,132 @@
+import { expect, test } from '@playwright/test'
+test('桌面、平板、手机和暗色主题', async ({ page }) => {
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.goto('/')
+  await expect(page.getByText('选择训练')).toBeVisible()
+  for (const [width, height] of [
+    [1440, 960],
+    [820, 1080],
+    [390, 844],
+    [320, 700],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.screenshot({ path: test.info().outputPath('home-' + width + '.png') })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByLabel('切换主题').click()
+  await page.getByText('暗色').click()
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: test.info().outputPath('dark.png'), fullPage: true })
+})
+test('手机方格，失焦暂停、错误反馈、成绩和数据管理', async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.goto('/train/schulte')
+  await page.getByText('入门 3×3').tap()
+  await page.getByText('隐藏', { exact: true }).tap()
+  await page.screenshot({ path: test.info().outputPath('grid-setup.png') })
+  await page.getByText('开始训练').tap()
+  const board = page.locator('.board')
+  await expect(board).toBeVisible()
+  await board.getByText('2', { exact: true }).tap()
+  await expect(page.getByText('当前目标')).toContainText('1')
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await expect(page.getByText('训练已暂停')).toBeVisible()
+  await page.getByText('继续训练').tap()
+  await page.screenshot({ path: test.info().outputPath('grid.png') })
+  for (let n = 1; n <= 9; n++) await board.getByText(String(n), { exact: true }).tap()
+  await expect(page.getByText('错误次数').locator('..')).toContainText('1')
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: test.info().outputPath('result.png'), fullPage: true })
+  await page.reload()
+  await page.getByText('查看记录').tap()
+  await page.getByLabel('游戏类型').selectOption('schulte')
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: test.info().outputPath('history.png'), fullPage: true })
+  await expect(page.locator('.record')).toHaveCount(1)
+  await page.getByLabel('难度', { exact: true }).selectOption('挑战')
+  await expect(page.getByText('没有匹配的记录')).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.getByText('导出全部').tap()
+  expect((await download).suggestedFilename()).toMatch(/json$/)
+  await page.getByText('清空记录').tap()
+  await page.getByText('取消').tap()
+  await page.getByText('清空记录').tap()
+  await page.getByText('确认清空').tap()
+  await expect(page.getByText('还没有训练记录')).toBeVisible()
+  await page.close()
+})
+test('斯特鲁普混合模式、快捷键、暂停、自由结束、复训', async ({ page }) => {
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.goto('/train/stroop')
+  await page.getByText('混合', { exact: true }).click()
+  await page.getByText('自由训练', { exact: true }).click()
+  await page.getByText('困难 · 7 色').click()
+  await page.screenshot({ path: test.info().outputPath('stroop-setup.png') })
+  await page.getByText('开始训练').click()
+  await expect(page.locator('.word')).toBeVisible()
+  await page.keyboard.press('1')
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('训练已暂停')).toBeVisible()
+  await page.keyboard.press('1')
+  await page.getByText('继续训练').click()
+  await page.screenshot({ path: test.info().outputPath('stroop.png') })
+  await page.locator('.answers button').nth(1).click()
+  await page.getByText('结束训练').click()
+  await expect(page.getByText('总答题数').locator('..')).toHaveText('总答题数2')
+  await page.getByText('逐题明细').click()
+  await expect(page.locator('tbody tr')).toHaveCount(2)
+  await page.getByText('再次训练').click()
+  await expect(page.getByText('自由训练', { exact: true })).toHaveAttribute('aria-pressed', 'true')
+})
+test('困难模式自动超时，整轮 30 秒只结算一次', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/train/stroop')
+  await page.getByText('困难 · 7 色').click()
+  await page.getByText('30 秒', { exact: true }).click()
+  await page.getByText('开始训练').click()
+  await expect(page.getByText('准备开始')).toBeVisible()
+  await page.clock.runFor(6100)
+  await expect(page.locator('.meters div').nth(2)).toContainText('1')
+  await page.clock.runFor(27000)
+  await expect(page.getByText('总答题数').locator('..')).toHaveText('总答题数10')
+  await expect(page.getByText('错误', { exact: true }).locator('..')).toHaveText('错误10')
+  await page.getByText('查看记录').click()
+  await expect(page.locator('.record')).toHaveCount(1)
+})
+test('偏好持久化和挑战方格重新生成', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 720 })
+  await page.goto('/settings')
+  await page.getByRole('switch').click()
+  await page.getByText('挑战', { exact: true }).click()
+  await page.getByText('暗色', { exact: true }).click()
+  await page.reload()
+  await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
+  await expect(page.locator('html')).toHaveClass('dark')
+  await page.goto('/train/schulte')
+  await page.getByText('倒序', { exact: true }).click()
+  await page.getByText('开始训练').click()
+  const cells = page.locator('.board button')
+  await expect(cells).toHaveCount(49)
+  await expect(page.getByText('当前目标')).toContainText('49')
+  const before = await cells.allTextContents()
+  await page.getByLabel('重新生成').click()
+  await expect(cells).toHaveCount(49)
+  expect(await cells.allTextContents()).not.toEqual(before)
+  await page.screenshot({ path: test.info().outputPath('grid7.png') })
+  await page.getByLabel('退出训练').click()
+  await expect(page.getByText('开始训练')).toBeVisible()
+})
