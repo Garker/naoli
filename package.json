@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run src",
     "test:e2e": "playwright test",
-    "lint": "eslint src e2e playwright.config.ts vite.config.ts",
+    "test:pwa": "npm run build:pages && playwright test --config playwright.pwa.config.ts",
+    "lint": "eslint src e2e playwright.config.ts playwright.pwa.config.ts vite.config.ts sw.js",
     "format": "prettier --write src e2e *.ts *.js *.json index.html README.md",
     "preview": "vite preview"
   },

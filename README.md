@@ -6,6 +6,14 @@
 
 ![扫码打开脑力小站](docs/qr.png)
 
+## 手机安装与离线训练
+
+1. 用手机打开 [脑力小站](https://garker.github.io/naoli/)。安卓可在站内「设置」点「添加到主屏幕」，也可在浏览器菜单选择「安装应用」。iPhone 和 iPad 请在 Safari 的分享菜单选择「添加到主屏幕」，如有「作为网页 App 打开」选项，请保持开启。
+2. 首次从主屏幕打开时保持联网，等「设置 → 主屏幕与离线训练」显示「已可离线训练」。之后即使断网，也能打开所有五项训练、保存成绩和查看历史趋势。清除网站数据或系统回收缓存后，需要重新联网准备。
+3. 从主屏幕启动时优先全屏运行。部分系统会保留状态栏。支持手动全屏的浏览器也可以点顶部的全屏图标，训练期间可在暂停界面切换。
+
+成绩保存在当前浏览器或应用的本地存储中。主屏幕应用和浏览器可能使用不同的存储空间，建议固定使用同一个入口，并定期导出记录。
+
 ## 本地运行
 
 建议使用 Node.js 22.12+ 或 24 及 Bun 1.3。依赖由 `bun.lock` 锁定，无需数据库、密钥或账号。
@@ -23,6 +31,7 @@ npm run dev
 | `npm run lint`      | ESLint 和 Hooks 规则                                                                                |
 | `npm test`          | Vitest 单元测试                                                                                     |
 | `npm run test:e2e`  | Playwright 端到端测试，需本机安装 Google Chrome。自动启动或复用本地开发服务器，使用独立浏览器上下文 |
+| `npm run test:pwa`  | 构建 Pages 版本，在本地 /naoli/ 子路径测试安装条件、全屏切换、离线启动和成绩留存 |
 | `npm run format`    | 用 Prettier 格式化源码和配置                                                                        |
 | `npm run build`     | 类型检查并生成生产目录 dist                                                                         |
 | `npm run preview`   | 本地预览构建结果                                                                                    |
@@ -32,6 +41,8 @@ npm run dev
 将代码推送到 main 后，GitHub Actions 自动安装锁定的依赖，运行 ESLint、单元测试和类型检查，再将 dist 发布到 Pages。仓库的 Settings → Pages → Source 需选择 GitHub Actions。
 
 本地执行 `npm run build:pages` 和 `npm run preview` 可以预览 Pages 版本。该构建使用相对资源路径和 HashRouter，刷新 [斯特鲁普测试](https://garker.github.io/naoli/#/train/stroop) 或 [舒尔特方格](https://garker.github.io/naoli/#/train/schulte) 时仍能加载页面。
+
+生产构建会将所有页面模块、样式、插画和图标的清单及版本写入 `dist/sw.js`。Service Worker 仅在生产构建的 HTTPS 或本机回环地址启用，开发服务器不注册。联网访问时会检查更新，新版本完整缓存后，关闭所有旧页面并重新打开即可使用。更新不会清除本地训练记录。
 
 普通构建使用 `npm run build`。部署时发布 `dist/` 中的文件。项目使用 BrowserRouter，静态托管需将不存在的路径回退到 `/index.html`，以支持直接打开详情页。训练、设置与记录页按路由懒加载。
 

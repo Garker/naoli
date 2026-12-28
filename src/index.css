@@ -58,6 +58,8 @@
 body {
   margin: 0;
   min-width: 320px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
 }
 button,
 a,
@@ -480,7 +482,8 @@ nav a:hover,
     right: 0;
     background: var(--surface);
     border-top: 1px solid var(--line);
-    padding: 5px 0 calc(5px + env(safe-area-inset-bottom));
+    padding: 5px env(safe-area-inset-right) calc(5px + env(safe-area-inset-bottom))
+      env(safe-area-inset-left);
     z-index: 10;
   }
   nav a {

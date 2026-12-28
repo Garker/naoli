@@ -1,4 +1,5 @@
 import { Options } from '@/components/Options'
+import { AppSettings } from '@/components/AppSettings'
 import { Switch } from '@/components/ui/switch'
 import { DataControls } from '@/components/DataControls'
 import { Rules } from '@/components/Rules'
@@ -10,6 +11,7 @@ export default function Settings() {
   return (
     <div className="settings stack">
       <h1>设置</h1>
+      <AppSettings />
       <section className="panel stack">
         <h2>外观与音效</h2>
         <Options

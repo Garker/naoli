@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Fullscreen } from '@/components/Fullscreen'
 import {
   House,
   ChartNoAxesColumn,
@@ -54,6 +55,7 @@ export function Layout() {
             ))}
           </nav>
           <div className="flex items-center gap-2 justify-self-end">
+            <Fullscreen />
             <Sound />
             <span className="mx-1 h-4 w-px bg-border" />
             <Menu.Root>

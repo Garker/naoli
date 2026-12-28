@@ -19,6 +19,7 @@ import { enableSound } from '@/utils/audio'
 import { Options } from '@/components/Options'
 import { Button } from '@/components/ui/button'
 import { Sound } from '@/layouts/Layout'
+import { Fullscreen } from '@/components/Fullscreen'
 import { Rules } from '@/components/Rules'
 import { AimPlay } from '@/games/aim/Play'
 import { GoPlay } from '@/games/gonogo/Play'
@@ -116,7 +117,10 @@ function TrainingPage({ game }: { game: string }) {
           <ArrowLeft size={18} />
           返回首页
         </Link>
-        <Sound />
+        <div className="flex gap-2">
+          <Fullscreen />
+          <Sound />
+        </div>
       </div>
       <section className="panel setup">
         <div className="setup-title">

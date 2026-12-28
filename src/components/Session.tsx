@@ -4,6 +4,7 @@ import { games, type Config, type Training } from '@/types'
 import { Sound } from '@/layouts/Layout'
 import type { useClock } from '@/hooks/useClock'
 import { Button } from './ui/button'
+import { Fullscreen } from './Fullscreen'
 export type Controls = {
   restart: () => void
   exit: () => void
@@ -73,6 +74,7 @@ export function Session({ config, timer, children, restart, exit, finish, practi
               退出训练
             </Button>
           </div>
+          <Fullscreen />
         </div>
       )}
       {phase === 'running' && (
