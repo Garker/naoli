@@ -17,7 +17,11 @@ export default defineConfig({
         if (!dir) throw new Error('缺少构建输出目录')
         // 包含按需加载的页面和 public 资源。任一文件变化都会触发整版更新。
         const files = readdirSync(dir, { recursive: true, withFileTypes: true })
-          .filter((file) => file.isFile() && file.name !== 'sw.js')
+          // Cloudflare 构建会在输出目录生成部署配置，不属于可访问的站点资源。
+          .filter(
+            (file) =>
+              file.isFile() && !['sw.js', 'wrangler.json', '.assetsignore'].includes(file.name),
+          )
           .map((file) => relative(dir, join(file.parentPath, file.name)).replaceAll('\\', '/'))
           .sort()
         const worker = readFileSync(new URL('./sw.js', import.meta.url), 'utf8')

@@ -43,6 +43,30 @@ test('手机安装清单、作用域与全屏切换', async ({ page, baseURL }) 
   await page.screenshot({ path: test.info().outputPath('settings.png') })
 })
 
+test('托管平台将 index.html 重定向到目录时，主屏幕入口仍可正常启动', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  // 模拟 Cloudflare 的默认首页跳转。线上测试直接使用真实响应。
+  if (!process.env.PWA_URL) {
+    await context.route(new URL('index.html', baseURL).href, (route) =>
+      route.fulfill({ status: 307, headers: { location: baseURL! } }),
+    )
+  }
+  await page.goto('./')
+  const start = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+    const manifest = document.querySelector<HTMLLinkElement>('link[rel=manifest]')!
+    const { start_url } = await (await fetch(manifest.href)).json()
+    return new URL(start_url, manifest.href).href
+  })
+  await page.close()
+  const app = await context.newPage()
+  expect((await app.goto(start))?.fromServiceWorker()).toBe(true)
+  await expect(app.locator('.game-card')).toHaveCount(5)
+})
+
 test('只在线访问首页，离线冷启动、打开所有训练、完成方格并查看历史', async ({ page, context }) => {
   await page.goto('./')
   await page.evaluate(async () => {
