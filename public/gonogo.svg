@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+<ellipse cx="123" cy="183" rx="77" ry="8" fill="#40aa90" opacity=".19"/>
+<ellipse cx="121" cy="110" rx="114" ry="51" transform="rotate(21 121 110)" fill="none" stroke="#68ccae" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
+<defs><g id="tile" stroke="#52ab94" stroke-width="2.6"><rect y="6" width="104" height="116" rx="19" fill="#87d8c3"/><rect width="104" height="116" rx="19" fill="#fff"/></g></defs>
+<g transform="translate(124 27) rotate(14)"><use href="#tile"/><path fill="#ff7773" stroke="#e85a58" stroke-linejoin="round" stroke-width="6" d="M52 24 87 87H17Z"/></g>
+<g transform="translate(20 66) rotate(-12)"><use href="#tile"/><circle cx="52" cy="59" r="35" fill="#31c590" stroke="#1ea880" stroke-width="3"/><path d="M30 54q4-15 19-17" stroke="#a1f4d4" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<path d="M48 15q3 12 14 14-11 2-14 14-2-12-13-14 11-2 13-14Zm155 121q2 11 11 13-9 1-11 12-2-11-11-12 9-2 11-13Z" stroke="#efab30" stroke-width="2" fill="#ffd55a"/>
+<path d="m86 19 5 13m8 0 5-9" stroke-width="4" stroke-linecap="round" stroke="#32af96"/>
+<circle cx="29" cy="159" r="4" fill="#9984dd"/><circle cx="209" cy="33" r="4" fill="#55bcab"/>
+</svg>

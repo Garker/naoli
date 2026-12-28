@@ -2,8 +2,9 @@ import { Options } from '@/components/Options'
 import { Switch } from '@/components/ui/switch'
 import { DataControls } from '@/components/DataControls'
 import { Rules } from '@/components/Rules'
-import { themes, stroopLevels, gridLevels } from '@/types'
+import { themes, stroopLevels, gridLevels, games, reactionLevels } from '@/types'
 import { useTraining } from '@/stores/useTraining'
+const reactions = ['aim', 'gonogo', 'choice'] as const
 export default function Settings() {
   const { prefs, update, records } = useTraining()
   return (
@@ -36,6 +37,15 @@ export default function Settings() {
           value={prefs.schulte}
           onChange={(schulte) => update({ schulte })}
         />
+        {reactions.map((game) => (
+          <Options
+            key={game}
+            label={games[game]}
+            options={reactionLevels}
+            value={prefs[game]}
+            onChange={(level) => update({ [game]: level })}
+          />
+        ))}
       </section>
       <section className="panel stack">
         <h2>训练规则</h2>
@@ -47,6 +57,12 @@ export default function Settings() {
           <summary>舒尔特方格</summary>
           <Rules game="schulte" />
         </details>
+        {reactions.map((game) => (
+          <details key={game}>
+            <summary>{games[game]}</summary>
+            <Rules game={game} />
+          </details>
+        ))}
         <p className="note">窗口失去焦点会自动暂停。成绩仅供个人训练参考。</p>
       </section>
       <section className="panel stack">

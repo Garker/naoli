@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+<ellipse cx="123" cy="185" rx="76" ry="8" fill="#d46590" opacity=".17"/>
+<ellipse cx="120" cy="112" rx="113" ry="49" transform="rotate(-20 120 112)" fill="none" stroke="#ef92b2" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
+<defs>
+<g id="key" stroke="#ce638d" stroke-width="2.6"><rect y="6" width="61" height="61" rx="14" fill="#efa0ba"/><rect width="61" height="61" rx="14" fill="inherit"/></g>
+<path id="arrow" d="M30 46V15m-13 13 13-13 13 13" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<g transform="translate(16 54) rotate(-9)">
+<g transform="translate(69 0)" fill="#f76595"><use href="#key"/><use href="#arrow" stroke="white"/></g>
+<g fill="white" stroke="#c94e7d">
+<g transform="translate(0 72)"><use href="#key"/><use href="#arrow" transform="rotate(-90 30 30)"/></g>
+<g transform="translate(69 72)"><use href="#key"/><use href="#arrow" transform="rotate(180 30 30)"/></g>
+<g transform="translate(138 72)"><use href="#key"/><use href="#arrow" transform="rotate(90 30 30)"/></g>
+</g></g>
+<path d="M49 48q2 12 13 14-11 2-13 14-3-12-13-14 10-2 13-14Zm132-16q2 11 11 13-9 1-11 12-2-11-11-12 9-2 11-13Z" stroke="#efab30" stroke-width="2" fill="#ffd55a"/>
+<path d="m94 25-6-8m20 4V10m11 12 5-8" stroke="#eb77a0" stroke-width="4" stroke-linecap="round"/>
+<circle cx="202" cy="76" r="4" fill="#62c4a8"/><circle cx="18" cy="87" r="4" fill="#ac80eb"/>
+</svg>

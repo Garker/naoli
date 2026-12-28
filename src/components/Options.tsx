@@ -1,4 +1,4 @@
-export function Options<T extends string>({
+export function Options<T extends string | number>({
   label,
   options,
   value,

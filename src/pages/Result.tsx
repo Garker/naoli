@@ -3,23 +3,13 @@ import { useTraining } from '@/stores/useTraining'
 import { games, type GridRecord, type StroopRecord } from '@/types'
 import { summarize, palette } from '@/games/stroop/logic'
 import { gridStats } from '@/games/schulte/logic'
-import { comparable } from '@/services/records'
+import { comparable, description } from '@/services/records'
 import { Trend } from '@/components/Trend'
 import { Button } from '@/components/ui/button'
 import { dateText, msText, percent, sec } from '@/utils/format'
 import { mean } from '@/utils/math'
-function Metrics({ values }: { values: Record<string, string | number> }) {
-  return (
-    <dl className="metrics">
-      {Object.entries(values).map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
+import { Metrics } from '@/components/Metrics'
+import { ReactionResult } from '@/components/ReactionResult'
 function StroopResult({ record }: { record: StroopRecord }) {
   const s = summarize(record.answers)
   return (
@@ -116,11 +106,16 @@ export default function Result() {
           </p>
           <h1 className="my-2">{games[r.game]}</h1>
           <p>
-            {r.mode}模式 · {r.level} · {r.game === 'stroop' && !r.seconds ? '自由训练 · ' : ''}
-            {sec(r.duration)}
+            {description(r)} · {sec(r.duration)}
           </p>
         </div>
-        {r.game === 'stroop' ? <StroopResult record={r} /> : <GridResult record={r} />}
+        {r.game === 'stroop' ? (
+          <StroopResult record={r} />
+        ) : r.game === 'schulte' ? (
+          <GridResult record={r} />
+        ) : (
+          <ReactionResult record={r} />
+        )}
         <div className="grid grid-cols-2 gap-3">
           <Button variant="outline" asChild>
             <Link to="/history">查看记录</Link>

@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button'
 const cards = [
   { id: 'stroop', skills: ['抑制控制', '反应速度'], desc: '辨别文字与颜色，抵抗直觉干扰。' },
   { id: 'schulte', skills: ['专注力', '视觉搜索'], desc: '按顺序寻找数字，锻炼视觉专注力。' },
+  { id: 'aim', skills: ['视觉搜索', '手眼协调'], desc: '快速定位圆形目标，准确点击。' },
+  { id: 'gonogo', skills: ['抑制控制', '持续注意'], desc: '看到圆形就按，遇到三角形停手。' },
+  { id: 'choice', skills: ['快速决策', '反应速度'], desc: '认出刺激，快速选出对应答案。' },
 ] as const
 export function Home() {
   const [now, setNow] = useState(() => new Date())

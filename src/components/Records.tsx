@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Grid3x3, CaseSensitive } from 'lucide-react'
+import { ChevronRight, Grid3x3, CaseSensitive, Crosshair, Hand, Move } from 'lucide-react'
 import { games, type Training } from '@/types'
-import { dateText, percent, sec } from '@/utils/format'
-import { score } from '@/services/records'
+import { dateText } from '@/utils/format'
+import { description, scoreText } from '@/services/records'
 export function Records({
   records,
   filtered = false,
@@ -22,8 +22,13 @@ export function Records({
         </div>
       ) : (
         records.map((r) => {
-          const isGrid = r.game === 'schulte'
-          const Icon = isGrid ? Grid3x3 : CaseSensitive
+          const Icon = {
+            schulte: Grid3x3,
+            stroop: CaseSensitive,
+            aim: Crosshair,
+            gonogo: Hand,
+            choice: Move,
+          }[r.game]
           return (
             <Link to={'/record/' + r.id} className="record" key={r.id}>
               <span className={'record-icon ' + r.game}>
@@ -31,13 +36,10 @@ export function Records({
               </span>
               <div>
                 <strong>{games[r.game]}</strong>
-                <p>
-                  {r.mode}模式 · {r.level}
-                  {r.game === 'stroop' ? ' · ' + (r.seconds ? r.seconds + ' 秒' : '自由训练') : ''}
-                </p>
+                <p>{description(r)}</p>
               </div>
               <div className="ml-auto text-right">
-                <strong>{isGrid ? sec(r.duration) : percent(score(r))}</strong>
+                <strong>{scoreText(r)}</strong>
                 <p>{dateText(r.date)}</p>
               </div>
               <ChevronRight className="text-muted-foreground" size={17} />

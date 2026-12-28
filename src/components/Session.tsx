@@ -13,9 +13,10 @@ type Props = Pick<Controls, 'restart' | 'exit'> & {
   config: Config
   timer: ReturnType<typeof useClock>
   children: ReactNode
+  practice?: boolean
   finish?: () => void
 }
-export function Session({ config, timer, children, restart, exit, finish }: Props) {
+export function Session({ config, timer, children, restart, exit, finish, practice }: Props) {
   const {
     view: { phase, count },
     pause,
@@ -31,9 +32,7 @@ export function Session({ config, timer, children, restart, exit, finish }: Prop
         </button>
         <span>
           {games[config.game]}{' '}
-          <small>
-            {config.mode}模式 · {config.level}
-          </small>
+          <small>{practice ? '练习 · 不计分' : config.mode + '模式 · ' + config.level}</small>
         </span>
         <div className="flex">
           <Sound />
